@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Roastery & Patisserie — Dijital Menü & Masa Rezervasyonu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: '#16110E',
+            roast: '#211915',
+            cream: '#F8F4EE',
+            latte: '#EAE0D2',
+            amberGold: '#C89656',
+            amberHover: '#B38042',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #16110E;
+      color: #F8F4EE;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amberGold selection:text-espresso">
+
+  <!-- Üst Navigasyon -->
+  <header class="sticky top-0 z-40 bg-espresso/90 backdrop-blur-md border-b border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border border-amberGold/60 flex items-center justify-center bg-roast text-amberGold font-serif text-xl font-bold">
+          L
+        </div>
+        <div>
+          <span class="font-serif text-2xl tracking-wide font-semibold text-cream block leading-none">LUMINA</span>
+          <span class="text-[10px] tracking-[0.25em] uppercase text-amberGold block mt-1">Roastery & Patisserie</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-cream/80">
+        <a href="#imza" class="hover:text-amberGold transition">İmza Lezzetler</a>
+        <a href="#menu" class="hover:text-amberGold transition">Dijital QR Menü</a>
+        <a href="#hikaye" class="hover:text-amberGold transition">Hikayemiz</a>
+        <a href="#iletisim" class="hover:text-amberGold transition">Konum & Saatler</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openCart()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-roast border border-cream/15 hover:border-amberGold/60 text-sm transition">
+          <svg class="w-4 h-4 text-amberGold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <span class="hidden sm:inline">Masa Hesabı</span>
+          <span id="cartCount" class="inline-flex items-center justify-center w-5 h-5 text-xs font-semibold rounded-full bg-amberGold text-espresso">0</span>
+        </button>
+
+        <button onclick="openResModal()" class="px-4 py-2 rounded-full bg-amberGold hover:bg-amberHover text-espresso font-semibold text-sm transition shadow-lg shadow-amberGold/10">
+          Masa Ayırt
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Bölümü -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=80" alt="Lumina Kafe Atmosferi" class="w-full h-full object-cover opacity-35" />
+      <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/75 to-espresso/40"></div>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-roast/90 border border-amberGold/30 text-amberGold text-xs tracking-widest uppercase mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-amberGold"></span>
+          3. Nesil Kahve & Artizan Pastane
+        </div>
+        <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold text-cream leading-[1.08]">
+          Her Fincanda <span class="italic text-amberGold">Zanaat</span>, Her Tabakta Zarafet.
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-cream/80 leading-relaxed max-w-xl">
+          Mikro lot çekirdeklerden günlük kavrulan nitelikli kahvelerimiz, Fransız pastacılık teknikleriyle hazırlanan tatlılarımız ve taze gurme kahvaltı seçeneklerimizle tanışın.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#menu" class="px-7 py-3.5 rounded-full bg-amberGold hover:bg-amberHover text-espresso font-semibold text-sm transition">
+            Dijital QR Menüyü İncele
+          </a>
+          <button onclick="openResModal()" class="px-7 py-3.5 rounded-full bg-roast/90 hover:bg-roast border border-cream/20 text-cream font-medium text-sm transition">
+            WhatsApp ile Masa Ayırt
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İmza Lezzetler Vitrini -->
+  <section id="imza" class="py-20 border-t border-cream/10 bg-roast/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs tracking-[0.25em] uppercase text-amberGold">Şefin Seçkisi</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cream mt-2">Lumina İmza Lezzetler</h2>
+        </div>
+        <p class="text-sm text-cream/70 max-w-md">
+          Misafirlerimizin en çok tercih ettiği, günlük taze üretilen üç özel reçetemiz.
+        </p>
+      </div>
+
+      <div id="signatureGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- Dijital QR Menü -->
+  <section id="menu" class="py-24 border-t border-cream/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs tracking-[0.25em] uppercase text-amberGold">Dijital QR Menü</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cream mt-2">Menümüzü Keşfedin</h2>
+        <p class="text-sm text-cream/70 mt-3">
+          Kategorilere veya beslenme tercihlerinize göre filtreleyebilir, seçtiklerinizi masa hesap özetinize ekleyebilirsiniz.
+        </p>
+      </div>
+
+      <!-- Kategori Sekmeleri & Diyet Filtreleri -->
+      <div class="mt-10 flex flex-col lg:flex-row items-center justify-between gap-4 bg-roast/80 p-4 rounded-2xl border border-cream/10">
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full lg:w-auto pb-1 lg:pb-0">
+          <button data-cat="all" class="cat-btn active px-4 py-2 rounded-xl text-sm font-medium bg-amberGold text-espresso whitespace-nowrap transition">Tümü</button>
+          <button data-cat="coffee" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium text-cream/80 hover:text-cream whitespace-nowrap transition">Nitelikli Kahveler</button>
+          <button data-cat="dessert" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium text-cream/80 hover:text-cream whitespace-nowrap transition">El Yapımı Tatlılar</button>
+          <button data-cat="breakfast" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium text-cream/80 hover:text-cream whitespace-nowrap transition">Gurme Kahvaltı & Yemek</button>
+          <button data-cat="cold" class="cat-btn px-4 py-2 rounded-xl text-sm font-medium text-cream/80 hover:text-cream whitespace-nowrap transition">Soğuk & İmza İçecekler</button>
+        </div>
+
+        <div class="flex items-center gap-2 w-full lg:w-auto justify-end">
+          <button id="filterChef" onclick="toggleTagFilter('chef')" class="tag-btn px-3 py-1.5 rounded-lg text-xs border border-cream/15 text-cream/80 hover:border-amberGold transition">
+            ★ Şefin Önerisi
+          </button>
+          <button id="filterVegan" onclick="toggleTagFilter('vegan')" class="tag-btn px-3 py-1.5 rounded-lg text-xs border border-cream/15 text-cream/80 hover:border-amberGold transition">
+            🌱 Vegan
+          </button>
+          <button id="filterGf" onclick="toggleTagFilter('gf')" class="tag-btn px-3 py-1.5 rounded-lg text-xs border border-cream/15 text-cream/80 hover:border-amberGold transition">
+            🌾 Glutensiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Menü Grid -->
+      <div id="menuGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Hikayemiz -->
+  <section id="hikaye" class="py-20 border-t border-cream/10 bg-roast/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="relative rounded-2xl overflow-hidden border border-cream/10 h-[420px]">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80" alt="Kahve Kavurma ve Barista" class="w-full h-full object-cover" />
+      </div>
+      <div>
+        <span class="text-xs tracking-[0.25em] uppercase text-amberGold">Hikayemiz</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-cream mt-2 leading-tight">
+          Çekirdekten Fincana Kusursuz Yolculuk
+        </h2>
+        <p class="mt-5 text-cream/80 leading-relaxed">
+          Lumina Roastery & Patisserie, nitelikli kahve kültürünü artizan pastacılık anlayışıyla bir araya getirmek için kuruldu. Etiyopya, Kolombiya ve Guatemala'nın yüksek rakımlı çiftliklerinden tedarik ettiğimiz çekirdekleri kendi kavurma atölyemizde küçük partiler halinde işliyoruz.
+        </p>
+        <p class="mt-4 text-cream/80 leading-relaxed">
+          Mutfağımızda katkı maddesi kullanmadan, gerçek Belçika çikolatası, taze mevsim meyveleri ve ekşi mayalı hamurlarla her sabah yeni bir lezzet deneyimi hazırlıyoruz.
+        </p>
+
+        <div class="mt-8 grid grid-cols-3 gap-4 pt-6 border-t border-cream/10">
+          <div>
+            <span class="font-serif text-3xl font-bold text-amberGold">100%</span>
+            <p class="text-xs text-cream/70 mt-1">Arabica Mikro Lot</p>
+          </div>
+          <div>
+            <span class="font-serif text-3xl font-bold text-amberGold">06:30</span>
+            <p class="text-xs text-cream/70 mt-1">Günlük Taze Fırın</p>
+          </div>
+          <div>
+            <span class="font-serif text-3xl font-bold text-amberGold">4.9 ★</span>
+            <p class="text-xs text-cream/70 mt-1">Misafir Puanı</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konum & Saatler -->
+  <footer id="iletisim" class="py-16 border-t border-cream/10 bg-espresso">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <span class="font-serif text-2xl font-semibold text-cream">LUMINA</span>
+        <span class="text-[10px] tracking-[0.25em] uppercase text-amberGold block mt-1">Roastery & Patisserie</span>
+        <p class="text-sm text-cream/70 mt-4 leading-relaxed">
+          Sıcak atmosfer, taze kavrulmuş kahve kokusu ve günün her saatine eşlik eden artizan lezzetler.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-xl font-semibold text-cream">Çalışma Saatleri</h4>
+        <ul class="mt-3 space-y-2 text-sm text-cream/75">
+          <li>Hafta İçi: 08:00 – 23:30</li>
+          <li>Hafta Sonu: 08:30 – 00:30</li>
+          <li class="text-amberGold pt-1">Kahvaltı Servisi: 08:30 – 15:00</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-serif text-xl font-semibold text-cream">İletişim & Rezervasyon</h4>
+        <p class="text-sm text-cream/75 mt-3">Teşvikiye Mah. Vali Konağı Cad. No: 42, Nişantaşı / İstanbul</p>
+        <p class="text-sm text-cream/75 mt-2">WhatsApp Hattı: +90 552 465 23 72</p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <button onclick="openResModal()" class="px-5 py-2.5 rounded-full bg-amberGold hover:bg-amberHover text-espresso font-semibold text-xs uppercase tracking-wider transition">
+            Hemen Masa Ayırt
+          </button>
+          <button onclick="openAdminModal()" class="px-4 py-2.5 rounded-full bg-roast hover:bg-cream/10 border border-cream/15 text-cream/70 hover:text-cream text-xs transition">
+            Yönetici Girişi
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-cream/10 text-center text-xs text-cream/50">
+      © 2026 Lumina Roastery & Patisserie. Tüm hakları saklıdır.
+    </div>
+  </footer>
+
+  <!-- Masa Hesap Özeti Çekmecesi (Drawer) -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeCart()" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-roast border-l border-cream/15 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-cream/10">
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-cream">Masa Hesap Özeti</h3>
+            <p class="text-xs text-cream/60">Seçtiğiniz ürünlerin tahmini tutarını görebilirsiniz</p>
+          </div>
+          <button onclick="closeCart()" class="p-2 rounded-lg hover:bg-espresso text-cream/70 hover:text-cream">✕</button>
+        </div>
+
+        <div class="mt-4">
+          <label class="text-xs text-cream/70 block mb-1.5">Masa Numaranız</label>
+          <select id="tableSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amberGold">
+            <option value="Masa 01 (Bahçe)">Masa 01 (Bahçe)</option>
+            <option value="Masa 02 (Bahçe)">Masa 02 (Bahçe)</option>
+            <option value="Masa 03 (İç Mekan)">Masa 03 (İç Mekan)</option>
+            <option value="Masa 04 (Pencere Kenarı)">Masa 04 (Pencere Kenarı)</option>
+            <option value="Masa 05 (Teras)">Masa 05 (Teras)</option>
+          </select>
+        </div>
+
+        <div id="cartItems" class="mt-5 space-y-3 max-h-[46vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="pt-4 border-t border-cream/15">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-cream/70">
+            <span>Ara Toplam</span>
+            <span id="subTotal">₺0</span>
+          </div>
+          <div class="flex justify-between text-cream/70">
+            <span>Servis Bedeli (%10)</span>
+            <span id="serviceFee">₺0</span>
+          </div>
+          <div class="flex justify-between text-lg font-semibold text-amberGold pt-2 border-t border-cream/10">
+            <span>Tahmini Toplam</span>
+            <span id="grandTotal">₺0</span>
+          </div>
+        </div>
+        <button onclick="clearCart()" class="mt-4 w-full py-2.5 rounded-xl bg-espresso hover:bg-cream/10 border border-cream/15 text-xs text-cream/80 transition">
+          Listeyi Temizle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Masa Rezervasyon Modalı -->
+  <div id="resModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeResModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-lg rounded-2xl bg-roast border border-cream/15 p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-xs tracking-widest uppercase text-amberGold">Online Rezervasyon</span>
+          <h3 class="font-serif text-3xl font-semibold text-cream mt-1">Masa Ayırtın</h3>
+        </div>
+        <button onclick="closeResModal()" class="p-2 rounded-lg hover:bg-espresso text-cream/70 hover:text-cream">✕</button>
+      </div>
+
+      <form id="resForm" onsubmit="submitReservation(event)" class="mt-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-xs text-cream/75 block mb-1">Adınız Soyadınız *</label>
+            <input type="text" id="resName" required placeholder="Örn: Ahmet Yılmaz" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amberGold" />
+          </div>
+          <div>
+            <label class="text-xs text-cream/75 block mb-1">Telefon Numaranız *</label>
+            <input type="tel" id="resPhone" required placeholder="05XX XXX XX XX" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amberGold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs text-cream/75 block mb-1">Tarih *</label>
+            <input type="date" id="resDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amberGold" />
+          </div>
+          <div>
+            <label class="text-xs text-cream/75 block mb-1">Saat *</label>
+            <select id="resTime" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amberGold">
+              <option value="10:00">10:00</option>
+              <option value="12:00">12:00</option>
+              <option value="14:00">14:00</option>
+              <option value="16:00">16:00</option>
+              <option value="18:30">18:30</option>
+              <option value="20:00" selected>20:00</option>
+              <option value="21:30">21:30</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-cream/75 block mb-1">Kişi Sayısı *</label>
+            <select id="resGuests" class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amberGold">
+              <option value="1 Kişi">1 Kişi</option>
+              <option value="2 Kişi" selected>2 Kişi</option>
+              <option value="3 Kişi">3 Kişi</option>
+              <option value="4 Kişi">4 Kişi</option>
+              <option value="5+ Kişi">5+ Kişi</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs text-cream/75 block mb-1">Alan Tercihi / Özel Not</label>
+          <input type="text" id="resNote" placeholder="Örn: Bahçe masası, doğum günü kutlaması..." class="w-full px-3.5 py-2.5 rounded-xl bg-espresso border border-cream/15 text-sm text-cream focus:outline-none focus:border-amberGold" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-amberGold hover:bg-amberHover text-espresso font-semibold text-sm transition flex items-center justify-center gap-2">
+          <span>WhatsApp ile Rezervasyonu Gönder</span>
+        </button>
+      </form>
+
+      <div id="waFallbackBox" class="hidden mt-5 p-4 rounded-xl bg-espresso border border-amberGold/40 text-center">
+        <p class="text-xs text-cream/80 mb-3">
+          Rezervasyon mesajınız hazırlandı! Eğer WhatsApp otomatik açılmadıysa aşağıdaki butona tıklayın:
+        </p>
+        <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-semibold text-sm transition">
+          WhatsApp'ta Mesajı Gönder
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patron / Yönetici Menü & Fiyat Güncelleme Modalı -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeAdminModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-3xl rounded-2xl bg-roast border border-amberGold/40 p-6 sm:p-8 shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between pb-4 border-b border-cream/10">
+        <div>
+          <span class="text-xs tracking-widest uppercase text-amberGold">İşletme Yönetim Paneli</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-cream mt-1">Menü & Fiyat Düzenleyici</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-lg hover:bg-espresso text-cream/70 hover:text-cream">✕</button>
+      </div>
+
+      <!-- Şifre Ekranı -->
+      <div id="adminLoginView" class="py-8 max-w-sm mx-auto w-full text-center">
+        <p class="text-sm text-cream/80 mb-4">Menü ürünlerini ve fiyatlarını güncellemek için yönetici şifresini girin.</p>
+        <form onsubmit="verifyAdmin(event)" class="space-y-3">
+          <input type="password" id="adminPinInput" placeholder="Yönetici Şifresi" required class="w-full px-4 py-3 rounded-xl bg-espresso border border-cream/20 text-center text-cream focus:outline-none focus:border-amberGold" />
+          <p id="adminLoginError" class="text-xs text-red-400 hidden">Hatalı şifre girdiniz.</p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-amberGold hover:bg-amberHover text-espresso font-semibold text-sm transition">
+            Giriş Yap
+          </button>
+        </form>
+      </div>
+
+      <!-- Düzenleme Ekranı -->
+      <div id="adminEditorView" class="hidden flex-1 overflow-y-auto mt-4 space-y-4 pr-1">
+        <!-- Toplu Zam Aracı -->
+        <div class="p-4 rounded-xl bg-espresso border border-amberGold/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-semibold text-cream">Tüm Menüye Hızlı Yüzde Zam Uygula</p>
+            <p class="text-xs text-cream/60">Örn: %15 zam için 15 yazıp uygula butonuna basın (en yakın 5 TL'ye yuvarlar).</p>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <input type="number" id="bulkPercent" placeholder="%" min="1" max="200" class="w-24 px-3 py-2 rounded-lg bg-roast border border-cream/20 text-sm text-cream focus:outline-none focus:border-amberGold" />
+            <button type="button" onclick="applyBulkRaise()" class="px-4 py-2 rounded-lg bg-amberGold hover:bg-amberHover text-espresso font-semibold text-xs whitespace-nowrap transition">
+              Oranı Uygula
+            </button>
+          </div>
+        </div>
+
+        <!-- Ürün Listesi -->
+        <div id="adminProductList" class="space-y-2.5"></div>
+
+        <!-- Yeni Ürün Ekleme -->
+        <div class="p-4 rounded-xl bg-espresso border border-cream/15 space-y-3">
+          <p class="text-sm font-semibold text-amberGold">+ Menüye Yeni Ürün Ekle</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="newItemName" placeholder="Ürün Adı (Örn: Dana Bonfile)" class="px-3 py-2 rounded-lg bg-roast border border-cream/15 text-xs text-cream" />
+            <select id="newItemCat" class="px-3 py-2 rounded-lg bg-roast border border-cream/15 text-xs text-cream">
+              <option value="coffee">Nitelikli Kahveler</option>
+              <option value="dessert">El Yapımı Tatlılar</option>
+              <option value="breakfast">Gurme Kahvaltı & Yemek</option>
+              <option value="cold">Soğuk & İmza İçecekler</option>
+            </select>
+            <input type="number" id="newItemPrice" placeholder="Fiyat (₺)" class="px-3 py-2 rounded-lg bg-roast border border-cream/15 text-xs text-cream" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+            <input type="text" id="newItemDesc" placeholder="Kısa ürün açıklaması..." class="px-3 py-2 rounded-lg bg-roast border border-cream/15 text-xs text-cream" />
+            <div class="flex items-center gap-2">
+              <label class="flex-1 cursor-pointer px-3 py-2 rounded-lg bg-roast hover:bg-cream/10 border border-dashed border-amberGold/50 text-xs text-amberGold text-center truncate transition">
+                <span id="newItemFileLabel">📷 Cihazdan Resim Seç</span>
+                <input type="file" id="newItemFile" accept="image/*" onchange="handleNewItemFileChange(event)" class="hidden" />
+              </label>
+              <img id="newItemPreview" src="" alt="" class="w-9 h-9 rounded-lg object-cover border border-cream/15 hidden shrink-0" />
+            </div>
+          </div>
+
+          <input type="url" id="newItemImg" placeholder="Veya hazır görsel linki yapıştır (boşsa ürün adına göre otomatik seçilir)" class="w-full px-3 py-2 rounded-lg bg-roast border border-cream/15 text-xs text-cream" />
+
+          <button type="button" onclick="addNewMenuItem()" class="px-4 py-2 rounded-lg bg-roast hover:bg-cream/10 border border-amberGold/50 text-amberGold text-xs font-semibold transition">
+            Listeye Ekle
+          </button>
+        </div>
+      </div>
+
+      <!-- Alt Kaydet Çubuğu -->
+      <div id="adminFooterBar" class="hidden pt-4 mt-4 border-t border-cream/10 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="resetDefaultMenu()" class="px-4 py-2.5 rounded-xl bg-espresso hover:bg-red-950/40 border border-cream/15 text-xs text-cream/70 transition">
+          Varsayılan Fiyatlara Dön
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="saveAdminChanges()" class="px-6 py-2.5 rounded-xl bg-amberGold hover:bg-amberHover text-espresso font-semibold text-sm transition">
+            Değişiklikleri Kaydet ve Yayınla
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-amberGold text-espresso font-semibold text-sm shadow-xl opacity-0 pointer-events-none transition duration-300">
+    Ürün hesaba eklendi
+  </div>
+
+  <script>
+    const CAFE_WHATSAPP_NUMBER = "905524652372";
+    const ADMIN_PIN = "1453";
+    const STORAGE_KEY = "lumina_menu_data_v3";
+    let pendingUploadedImage = "";
+
+    const autoImageLibrary = {
+      bonfile: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80",
+      biftek: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80",
+      et: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80",
+      kofte: "https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80",
+      köfte: "https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=800&q=80",
+      tavuk: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=800&q=80",
+      makarna: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=80",
+      burger: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",
+      salata: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80",
+      somon: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80",
+      kruvasan: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80",
+      cheesecake: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80",
+      tiramisu: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
+      pasta: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80",
+      tatli: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
+      tatlı: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
+      matcha: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80",
+      cold: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80",
+      buzlu: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80",
+      iced: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80",
+      kahvalti: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=80",
+      kahvaltı: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=80",
+      avokado: "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=800&q=80",
+      latte: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80",
+      espresso: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+      v60: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
+      filtre: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+    };
+
+    const categoryDefaultImages = {
+      coffee: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80",
+      dessert: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80",
+      breakfast: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80",
+      cold: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+    };
+
+    function pickSmartItemImage(name, category, customUrl) {
+      if (customUrl) return customUrl;
+      const lower = (name || "").toLocaleLowerCase("tr");
+      for (const [key, url] of Object.entries(autoImageLibrary)) {
+        if (lower.includes(key)) return url;
+      }
+      return categoryDefaultImages[category] || categoryDefaultImages.coffee;
+    }
+
+    function compressImageFile(file, maxWidth = 700, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleNewItemFileChange(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        pendingUploadedImage = compressed;
+        document.getElementById('newItemFileLabel').textContent = `✓ ${file.name}`;
+        const prev = document.getElementById('newItemPreview');
+        prev.src = compressed;
+        prev.classList.remove('hidden');
+      } catch (err) {
+        showToast("Resim işlenemedi, farklı bir fotoğraf deneyin");
+      }
+    }
+
+    async function handleExistingItemFileChange(event, idx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        draftItems[idx].img = compressed;
+        renderAdminList();
+        showToast(`"${draftItems[idx].name}" resmi güncellendi`);
+      } catch (err) {
+        showToast("Resim yüklenemedi");
+      }
+    }
+
+    const defaultMenuItems = [
+      { id: 1, name: "Cortado", category: "coffee", price: 145, kcal: "65 kcal", tags: ["chef"], signatureBadge: "", desc: "Çift shot espresso ve eşit oranda kadifemsi mikro köpüklü süt.", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80" },
+      { id: 2, name: "Flat White", category: "coffee", price: 155, kcal: "110 kcal", tags: ["chef"], signatureBadge: "", desc: "Yoğun ristretto bazlı, ince dokulu süt kremasıyla dengelenmiş klasik.", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=700&q=80" },
+      { id: 3, name: "Etiyopya Guji V60", category: "coffee", price: 175, kcal: "5 kcal", tags: ["chef", "vegan", "gf"], signatureBadge: "Mikro Lot Demleme", desc: "Yasemin çiçeği, bergamot ve kırmızı meyve notalarına sahip, sipariş üzerine taze demlenen filtre kahve.", img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" },
+      { id: 4, name: "Yulaf Sütlü Spanish Latte", category: "coffee", price: 180, kcal: "190 kcal", tags: ["vegan"], signatureBadge: "", desc: "Bitkisel yulaf sütü ve hafif karamelize süt reçeli dokunuşu.", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80" },
+
+      { id: 5, name: "Antep Fıstıklı Tiramisu", category: "dessert", price: 245, kcal: "420 kcal", tags: ["chef"], signatureBadge: "İmza Tatlı", desc: "Boz Antep fıstığı kreması, taze çekilmiş espresso ile ıslatılmış kedi dili ve mascarpone peyniri.", img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=900&q=80" },
+      { id: 6, name: "San Sebastian Cheesecake", category: "dessert", price: 235, kcal: "460 kcal", tags: ["chef", "gf"], signatureBadge: "", desc: "Akışkan iç dokusu ve yanında sıcak Belçika sütlü çikolata sosuyla.", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=80" },
+      { id: 7, name: "Bademli Kruvasan", category: "dessert", price: 195, kcal: "390 kcal", tags: [], signatureBadge: "", desc: "Fransız tereyağlı 27 kat hamur, kavrulmuş badem kreması ve file badem.", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80" },
+      { id: 8, name: "Chia & Orman Meyveli Parfe", category: "dessert", price: 210, kcal: "260 kcal", tags: ["vegan", "gf"], signatureBadge: "", desc: "Hindistan cevizi sütü ile dinlendirilmiş chia tohumu ve taze böğürtlen.", img: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" },
+
+      { id: 9, name: "Trüflü Avokado Tartine", category: "breakfast", price: 310, kcal: "480 kcal", tags: ["chef"], signatureBadge: "All-Day Brunch", desc: "Ekşi mayalı artizan ekmek üzerinde ezilmiş avokado, poşe köy yumurtası, beyaz trüf yağı ve mikro filizler.", img: "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=900&q=80" },
+      { id: 10, name: "Lumina Gurme Kahvaltı Tabağı", category: "breakfast", price: 395, kcal: "690 kcal", tags: ["chef"], signatureBadge: "", desc: "Ezine beyaz peynir, isli Çerkez peyniri, avokado, zeytin çeşitleri ve organik bal.", img: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=700&q=80" },
+      { id: 11, name: "Füme Somonlu Brioche", category: "breakfast", price: 340, kcal: "510 kcal", tags: [], signatureBadge: "", desc: "Tereyağlı brioche ekmeği, krem peynir, Norveç füme somon ve kapari.", img: "https://images.unsplash.com/photo-1600335895229-6e75511892c8?auto=format&fit=crop&w=700&q=80" },
+      { id: 12, name: "Akdeniz Yeşillikleri & Humus Bowl", category: "breakfast", price: 275, kcal: "370 kcal", tags: ["vegan", "gf"], signatureBadge: "", desc: "Zeytinyağlı nohut humusu, köz biber, kinoa, nar taneleri ve taze nane.", img: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80" },
+
+      { id: 13, name: "Cold Brew Tonic", category: "cold", price: 185, kcal: "45 kcal", tags: ["chef", "vegan", "gf"], signatureBadge: "", desc: "16 saat soğuk demlenmiş kahve, botanik tonik ve taze greyfurt dilimi.", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80" },
+      { id: 14, name: "Iced Ceremonial Matcha", category: "cold", price: 195, kcal: "130 kcal", tags: ["vegan", "gf"], signatureBadge: "", desc: "Japon Uji bölgesi tören sınıfı matcha çayı ve soğuk badem sütü.", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80" },
+      { id: 15, name: "Hibiskus & Çarkıfelek Cooler", category: "cold", price: 170, kcal: "85 kcal", tags: ["vegan", "gf"], signatureBadge: "", desc: "Taze demlenmiş hibiskus çiçeği, çarkıfelek meyvesi püresi ve misket limonu.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80" },
+      { id: 16, name: "Salted Caramel Iced Latte", category: "cold", price: 185, kcal: "220 kcal", tags: [], signatureBadge: "", desc: "Ev yapımı deniz tuzlu karamel sos, çift shot espresso ve soğuk süt.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80" }
+    ];
+
+    let menuItems = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(defaultMenuItems));
+    let draftItems = [];
+    let activeCategory = 'all';
+    let activeTag = null;
+    let cart = [];
+
+    function renderSignature() {
+      const sigGrid = document.getElementById('signatureGrid');
+      const sigItems = menuItems.filter(i => i.signatureBadge).slice(0, 3);
+      sigGrid.innerHTML = sigItems.map(item => `
+        <div class="group rounded-2xl overflow-hidden bg-roast border border-cream/10 hover:border-amberGold/40 transition">
+          <div class="relative h-64 overflow-hidden">
+            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-espresso/85 text-amberGold text-xs font-medium border border-amberGold/30">
+              ${item.signatureBadge}
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-2xl font-semibold text-cream">${item.name}</h3>
+              <span class="text-amberGold font-semibold">₺${item.price}</span>
+            </div>
+            <p class="text-sm text-cream/70 mt-2 leading-relaxed">${item.desc}</p>
+            <button onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})" class="mt-5 w-full py-2.5 rounded-xl bg-espresso hover:bg-amberGold hover:text-espresso border border-cream/15 text-sm font-medium transition">
+              + Hesaba Ekle
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = menuItems.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchTag = !activeTag || (item.tags && item.tags.includes(activeTag));
+        return matchCat && matchTag;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-cream/60">Seçtiğiniz filtrelere uygun ürün bulunamadı.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="group rounded-2xl overflow-hidden bg-roast border border-cream/10 hover:border-amberGold/40 transition flex flex-col justify-between">
+          <div>
+            <div class="relative h-48 overflow-hidden">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-espresso/85 text-[11px] text-cream/80 border border-cream/10">
+                ${item.kcal || 'Taze'}
+              </span>
+            </div>
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-serif text-xl font-semibold text-cream leading-snug">${item.name}</h3>
+                <span class="text-amberGold font-semibold whitespace-nowrap">₺${item.price}</span>
+              </div>
+              <p class="text-xs text-cream/70 mt-2 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5">
+            <button onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price})" class="w-full py-2 rounded-xl bg-espresso hover:bg-amberGold hover:text-espresso border border-cream/15 text-xs font-semibold transition">
+              + Hesaba Ekle
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.classList.remove('active', 'bg-amberGold', 'text-espresso');
+          b.classList.add('text-cream/80');
+        });
+        btn.classList.add('active', 'bg-amberGold', 'text-espresso');
+        btn.classList.remove('text-cream/80');
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    function toggleTagFilter(tag) {
+      activeTag = activeTag === tag ? null : tag;
+      document.querySelectorAll('.tag-btn').forEach(b => {
+        b.classList.remove('bg-amberGold', 'text-espresso', 'border-amberGold');
+        b.classList.add('text-cream/80', 'border-cream/15');
+      });
+      if (activeTag) {
+        const map = { chef: 'filterChef', vegan: 'filterVegan', gf: 'filterGf' };
+        const el = document.getElementById(map[activeTag]);
+        el.classList.add('bg-amberGold', 'text-espresso', 'border-amberGold');
+        el.classList.remove('text-cream/80', 'border-cream/15');
+      }
+      renderMenu();
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`"${name}" masa hesabına eklendi`);
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-cream/50 text-center py-8">Henüz hesap özetine ürün eklemediniz.</p>`;
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-espresso border border-cream/10">
+            <div>
+              <p class="text-sm font-medium text-cream">${item.name}</p>
+              <p class="text-xs text-amberGold">₺${item.price * item.qty}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-roast border border-cream/15 text-xs hover:border-amberGold">-</button>
+              <span class="text-xs font-semibold w-5 text-center">${item.qty}</span>
+              <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-roast border border-cream/15 text-xs hover:border-amberGold">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subTotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const serviceFee = Math.round(subTotal * 0.10);
+      const grandTotal = subTotal + serviceFee;
+
+      document.getElementById('subTotal').textContent = `₺${subTotal}`;
+      document.getElementById('serviceFee').textContent = `₺${serviceFee}`;
+      document.getElementById('grandTotal').textContent = `₺${grandTotal}`;
+    }
+
+    function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+
+    function openResModal() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('resDate').value = today;
+      document.getElementById('waFallbackBox').classList.add('hidden');
+      document.getElementById('resModal').classList.remove('hidden');
+    }
+    function closeResModal() { document.getElementById('resModal').classList.add('hidden'); }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      const name = document.getElementById('resName').value.trim();
+      const phone = document.getElementById('resPhone').value.trim();
+      const date = document.getElementById('resDate').value;
+      const time = document.getElementById('resTime').value;
+      const guests = document.getElementById('resGuests').value;
+      const note = document.getElementById('resNote').value.trim() || "Belirtilmedi";
+
+      const message = [
+        "Merhaba *Lumina Roastery & Patisserie*, yeni bir masa rezervasyonu talebim var:",
+        "",
+        `👤 *Ad Soyad:* ${name}`,
+        `📞 *Telefon:* ${phone}`,
+        `📅 *Tarih:* ${date}`,
+        `⏰ *Saat:* ${time}`,
+        `👥 *Kişi Sayısı:* ${guests}`,
+        `📝 *Not:* ${note}`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      const fallbackBox = document.getElementById('waFallbackBox');
+      const directLink = document.getElementById('waDirectLink');
+      directLink.href = waUrl;
+      fallbackBox.classList.remove('hidden');
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // --- PATRON / YÖNETİCİ PANELİ FONKSİYONLARI ---
+    function openAdminModal() {
+      document.getElementById('adminLoginError').classList.add('hidden');
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('adminLoginView').classList.remove('hidden');
+      document.getElementById('adminEditorView').classList.add('hidden');
+      document.getElementById('adminFooterBar').classList.add('hidden');
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function verifyAdmin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin !== ADMIN_PIN) {
+        document.getElementById('adminLoginError').classList.remove('hidden');
+        return;
+      }
+      draftItems = JSON.parse(JSON.stringify(menuItems));
+      renderAdminList();
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminEditorView').classList.remove('hidden');
+      document.getElementById('adminFooterBar').classList.remove('hidden');
+    }
+
+    function renderAdminList() {
+      const list = document.getElementById('adminProductList');
+      list.innerHTML = draftItems.map((item, idx) => `
+        <div class="p-3 rounded-xl bg-espresso border border-cream/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <img src="${item.img}" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover border border-cream/10" />
+            <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-roast hover:bg-cream/10 border border-cream/15 text-[11px] text-amberGold transition">
+              Resim Değiştir
+              <input type="file" accept="image/*" onchange="handleExistingItemFileChange(event, ${idx})" class="hidden" />
+            </label>
+          </div>
+          <div class="flex-1 space-y-1.5">
+            <input type="text" value="${item.name.replace(/"/g, '&quot;')}" onchange="draftItems[${idx}].name = this.value" class="w-full px-2.5 py-1.5 rounded-lg bg-roast border border-cream/15 text-xs font-semibold text-cream focus:outline-none focus:border-amberGold" />
+            <input type="text" value="${item.desc.replace(/"/g, '&quot;')}" onchange="draftItems[${idx}].desc = this.value" class="w-full px-2.5 py-1 rounded-lg bg-roast/70 border border-cream/10 text-[11px] text-cream/75 focus:outline-none focus:border-amberGold" />
+          </div>
+          <div class="flex items-center justify-end gap-2">
+            <div class="flex items-center bg-roast border border-amberGold/40 rounded-lg px-2.5 py-1.5">
+              <span class="text-xs text-amberGold mr-1">₺</span>
+              <input type="number" value="${item.price}" min="1" onchange="draftItems[${idx}].price = Number(this.value)" class="w-16 bg-transparent text-sm font-semibold text-cream focus:outline-none" />
+            </div>
+            <button type="button" onclick="deleteDraftItem(${idx})" title="Ürünü Sil" class="p-2 rounded-lg bg-roast hover:bg-red-900/50 border border-cream/15 text-xs text-red-400">
+              Sil
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyBulkRaise() {
+      const pct = Number(document.getElementById('bulkPercent').value);
+      if (!pct || pct <= 0) return;
+      draftItems.forEach(item => {
+        const raw = item.price * (1 + pct / 100);
+        item.price = Math.round(raw / 5) * 5;
+      });
+      renderAdminList();
+      showToast(`Tüm ürünlere %${pct} zam uygulandı (Kaydet'e basın)`);
+    }
+
+    function addNewMenuItem() {
+      const name = document.getElementById('newItemName').value.trim();
+      const category = document.getElementById('newItemCat').value;
+      const price = Number(document.getElementById('newItemPrice').value);
+      const desc = document.getElementById('newItemDesc').value.trim() || "Günlük taze hazırlanır.";
+      const customImg = document.getElementById('newItemImg').value.trim();
+
+      if (!name || !price) {
+        showToast("Lütfen ürün adı ve fiyat girin");
+        return;
+      }
+
+      const chosenImg = pendingUploadedImage || pickSmartItemImage(name, category, customImg);
+
+      draftItems.unshift({
+        id: Date.now(),
+        name,
+        category,
+        price,
+        kcal: "Taze",
+        tags: [],
+        signatureBadge: "",
+        desc,
+        img: chosenImg
+      });
+
+      pendingUploadedImage = "";
+      document.getElementById('newItemName').value = '';
+      document.getElementById('newItemPrice').value = '';
+      document.getElementById('newItemDesc').value = '';
+      document.getElementById('newItemImg').value = '';
+      document.getElementById('newItemFile').value = '';
+      document.getElementById('newItemFileLabel').textContent = '📷 Cihazdan Resim Seç';
+      const prev = document.getElementById('newItemPreview');
+      prev.src = '';
+      prev.classList.add('hidden');
+
+      renderAdminList();
+      showToast("Yeni ürün listeye eklendi");
+    }
+
+    function deleteDraftItem(idx) {
+      draftItems.splice(idx, 1);
+      renderAdminList();
+    }
+
+    function saveAdminChanges() {
+      menuItems = JSON.parse(JSON.stringify(draftItems));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(menuItems));
+      } catch (e) {
+        showToast("Çok fazla büyük resim eklendi, bazı resimler sığmayabilir");
+      }
+      renderSignature();
+      renderMenu();
+      closeAdminModal();
+      showToast("Menü ve fiyatlar güncellendi!");
+    }
+
+    function resetDefaultMenu() {
+      draftItems = JSON.parse(JSON.stringify(defaultMenuItems));
+      renderAdminList();
+      showToast("Varsayılan fiyatlar yüklendi (Kaydet'e basın)");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 2400);
+    }
+
+    renderSignature();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
